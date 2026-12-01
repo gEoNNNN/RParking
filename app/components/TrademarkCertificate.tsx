@@ -16,6 +16,8 @@ import {
 
 export default function TrademarkCertificate() {
   const t = useTranslations('DespreNoiPage.trademark');
+  const ti = useTranslations('SiteImages');
+  const tl = useTranslations('SiteLabels');
   const [isOpen, setIsOpen] = useState(false);
 
   // Close modal on Escape key press
@@ -74,7 +76,7 @@ export default function TrademarkCertificate() {
             >
               <div className="relative aspect-[3/4.2] w-full bg-gray-50">
                 <Image
-                  src="/img/certificat.png"
+                  src={ti('certificat')}
                   alt="Certificat de Înregistrare a Mărcii RParking Nr. 42952"
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
@@ -130,13 +132,13 @@ export default function TrademarkCertificate() {
           <div className="lg:col-span-7 space-y-6">
             <div className="border-b border-gray-100 pb-5">
               <div className="inline-block px-3 py-1 rounded-md bg-green-100/70 text-green-800 font-bold text-xs uppercase tracking-wider mb-2">
-                Registrul Național al Mărcilor
+                {tl('certRegistryBadge')}
               </div>
               <h3 className="text-2xl font-black text-gray-900 leading-tight">
-                Marca RPARKING – Certificat Nr. 42952
+                {tl('certHeading')}
               </h3>
               <p className="text-gray-600 text-sm mt-2 leading-relaxed">
-                Eliberat în temeiul Legii Republicii Moldova nr. 38/2008 privind protecția mărcilor. Oferă protecție juridică completă pentru denumire, tehnologie și soluții tehnice de parcare automatizată.
+                {tl('certLegalDesc')}
               </p>
             </div>
 
@@ -156,7 +158,7 @@ export default function TrademarkCertificate() {
               </div>
               <div className="p-3.5 rounded-xl bg-gray-50 border border-gray-200/80">
                 <span className="text-gray-500 block mb-1">{t('registerLabel')}</span>
-                <span className="font-bold text-green-700 block leading-snug">{t('certNumber')} • Marcă Activă</span>
+                <span className="font-bold text-green-700 block leading-snug"><span>{t('certNumber')}</span> • <span>{tl('certActiveStatus')}</span></span>
               </div>
             </div>
 
@@ -231,7 +233,7 @@ export default function TrademarkCertificate() {
             <div className="p-4 sm:p-6 overflow-y-auto max-h-[calc(92vh-130px)] flex justify-center bg-gray-100/50">
               <div className="relative w-full max-w-2xl shadow-lg rounded-lg overflow-hidden border border-gray-200 bg-white">
                 <Image
-                  src="/img/certificat.png"
+                  src={ti('certificat')}
                   alt="Certificat de Înregistrare a Mărcii RParking"
                   width={1200}
                   height={1700}
@@ -244,7 +246,7 @@ export default function TrademarkCertificate() {
             {/* Modal Footer */}
             <div className="px-6 py-3 bg-gray-50 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-600">
               <span className="font-medium">
-                {t('ownerValue')} • Agenția de Stat pentru Proprietatea Intelectuală
+                <span>{t('ownerValue')}</span> • <span>{tl('certAgepiFull')}</span>
               </span>
               <button
                 type="button"

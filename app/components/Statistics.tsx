@@ -4,22 +4,22 @@ import { LuTrendingUp, LuMapPin, LuCar, LuClock } from 'react-icons/lu';
 
 const metrics = [
   {
-    value: '1 000 000+',
+    valueKey: 'stat1',
     labelKey: 'dailyPasses',
     icon: <LuTrendingUp className="w-6 h-6 text-green-600" />,
   },
   {
-    value: '200+',
+    valueKey: 'stat2',
     labelKey: 'locations',
     icon: <LuMapPin className="w-6 h-6 text-green-600" />,
   },
   {
-    value: '50 000+',
+    valueKey: 'stat3',
     labelKey: 'spots',
     icon: <LuCar className="w-6 h-6 text-green-600" />,
   },
   {
-    value: '99,9%',
+    valueKey: 'stat4',
     labelKey: 'uptime',
     icon: <LuClock className="w-6 h-6 text-green-600" />,
   },
@@ -27,6 +27,8 @@ const metrics = [
 
 export default function Statistics() {
   const t = useTranslations('Statistics');
+  const ti = useTranslations('SiteImages');
+  const tl = useTranslations('SiteLabels');
   return (
     <section className="py-10 bg-white">
       <div className="max-w-7xl mx-auto px-6">
@@ -35,7 +37,7 @@ export default function Statistics() {
             {/* Left tagline */}
             <div className="flex items-start gap-4 lg:w-64 shrink-0">
               <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0">
-                <Image src="/img/leaf.png" alt="leaf" width={80} height={80} className="w-full h-full object-cover" />
+                <Image src={ti('statsLeaf')} alt="leaf" width={80} height={80} className="w-full h-full object-cover" />
               </div>
               <p className="text-gray-900 font-bold text-lg leading-snug">
                 {t('tagline')}
@@ -53,7 +55,7 @@ export default function Statistics() {
                     {m.icon}
                   </div>
                   <div>
-                    <p className="text-gray-900 text-xl font-black leading-none">{m.value}</p>
+                    <p className="text-gray-900 text-xl font-black leading-none">{tl(m.valueKey)}</p>
                     <p className="text-gray-500 text-xs mt-0.5 max-w-28 leading-tight">{t(m.labelKey)}</p>
                   </div>
                 </div>

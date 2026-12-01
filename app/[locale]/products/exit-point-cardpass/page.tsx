@@ -119,15 +119,16 @@ const integrations = [
 ];
 
 const ecosystem = [
-  { key: 'e1', href: '/products/entry-point', image: '/img/produs1 - Copy.png', icon: null },
-  { key: 'e2', href: '/products/pay-point', image: '/img/paypoint.png', icon: null },
-  { key: 'e3', href: '/products/backoffice', image: '/img/back.jpg', icon: null },
+  { key: 'e1', href: '/products/entry-point', imgKey: 'exitCardEco1', icon: null },
+  { key: 'e2', href: '/products/pay-point', imgKey: 'exitCardEco2', icon: null },
+  { key: 'e3', href: '/products/backoffice', imgKey: 'exitCardEco3', icon: null },
 ];
 
 export default async function ExitPointCardPassPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('ExitPointCardPassPage');
+  const ti = await getTranslations('SiteImages');
   return (
     <main>
       {/* Navbar + Logo */}
@@ -138,7 +139,7 @@ export default async function ExitPointCardPassPage({ params }: { params: Promis
         <section className="relative w-full overflow-hidden bg-white">
           {/* Desktop: Image full width from left */}
           <div className="hidden lg:block overflow-hidden" style={{ maxHeight: '85vh' }}>
-            <Image src="/img/produse/entrybg.png" alt="" width={1627} height={967} className="w-full h-auto block object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
+            <Image src={ti('exitCardHeroBg')} alt="" width={1627} height={967} className="w-full h-auto block object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
           </div>
           {/* Desktop fog - compact over text area */}
           <div className="hidden lg:block absolute inset-0 pointer-events-none" 
@@ -149,7 +150,7 @@ export default async function ExitPointCardPassPage({ params }: { params: Promis
 
           {/* Mobile image */}
           <div className="lg:hidden absolute inset-0 overflow-hidden" style={{ maxHeight: '85vh' }}>
-            <Image src="/img/produse/entrybg.png" alt="" fill className="object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
+            <Image src={ti('exitCardHeroBg')} alt="" fill className="object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
           </div>
           {/* Mobile fog */}
           <div className="lg:hidden absolute inset-0 bg-linear-to-r from-white via-white/95 via-40% via-white/85 via-65% to-white/50 pointer-events-none" />
@@ -205,7 +206,7 @@ export default async function ExitPointCardPassPage({ params }: { params: Promis
                 className="border-l-4 border-green-500 pl-5 py-4 rounded-r-xl bg-gray-50/60 hover:bg-green-50/40 transition-colors duration-200"
               >
                 <h3 className="text-gray-900 font-bold text-base leading-tight mb-1.5">
-                  {t(`key.${f.key}.title`)} <span className="text-green-600">{t(`key.${f.key}.accent`)}</span>
+                  <span>{t(`key.${f.key}.title`)}</span> <span className="text-green-600">{t(`key.${f.key}.accent`)}</span>
                 </h3>
                 <p className="text-gray-500 text-sm leading-relaxed">{t(`key.${f.key}.desc`)}</p>
               </div>
@@ -254,7 +255,7 @@ export default async function ExitPointCardPassPage({ params }: { params: Promis
           <div className="grid lg:grid-cols-2 gap-8 items-stretch">
             {/* Left: technical diagram with labels */}
             <div data-reveal="fade-left" className="bg-white rounded-2xl p-4 flex items-center justify-center border border-gray-100">
-              <Image src="/img/produse/exit point.jpg" alt="Exit Point CardPass componente" width={600} height={800} className="w-full lg:w-auto lg:h-[480px] max-h-[70vw] lg:max-h-none object-contain" />
+              <Image src={ti('exitCardDiagram')} alt="Exit Point CardPass componente" width={600} height={800} className="w-full lg:w-auto lg:h-[480px] max-h-[70vw] lg:max-h-none object-contain" />
             </div>
 
             {/* Right: component descriptions */}
@@ -322,8 +323,8 @@ export default async function ExitPointCardPassPage({ params }: { params: Promis
                   className="flex-1 flex items-center gap-4 bg-white rounded-2xl border border-gray-200 hover:border-green-300 hover:shadow-md transition-all duration-300 p-5"
                 >
                   <div className="relative w-20 h-20 bg-gray-50 rounded-xl flex items-center justify-center shrink-0 overflow-hidden">
-                    {e.image ? (
-                      <Image src={e.image} alt={t(`ecosystem.${e.key}.title`)} width={70} height={70} className="object-contain h-16 w-auto" />
+                    {e.imgKey ? (
+                      <Image src={ti(e.imgKey)} alt={t(`ecosystem.${e.key}.title`)} width={70} height={70} className="object-contain h-16 w-auto" />
                     ) : (
                       e.icon
                     )}
@@ -348,7 +349,7 @@ export default async function ExitPointCardPassPage({ params }: { params: Promis
       {/* ── Bottom CTA (dark) ── */}
       <section className="relative py-20 bg-gray-950 overflow-hidden">
         <div className="absolute inset-y-0 right-0 w-1/2 hidden lg:block">
-          <Image src="/img/produse/entrybg.png" alt="" fill className="object-cover opacity-40" />
+          <Image src={ti('exitCardHeroBg')} alt="" fill className="object-cover opacity-40" />
           <div className="absolute inset-0 bg-linear-to-r from-gray-950 via-gray-950/70 to-transparent" />
         </div>
         <div className="relative max-w-7xl mx-auto px-6 lg:px-10">

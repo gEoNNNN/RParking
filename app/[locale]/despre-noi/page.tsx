@@ -106,6 +106,8 @@ export default async function DespreNoiPage({ params }: { params: Promise<{ loca
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('DespreNoiPage');
+  const ti = await getTranslations('SiteImages');
+  const tl = await getTranslations('SiteLabels');
   return (
     <main>
       {/* Navbar + Logo */}
@@ -115,7 +117,7 @@ export default async function DespreNoiPage({ params }: { params: Promise<{ loca
         {/* ── Hero ── */}
         <section className="relative w-full min-h-[80vh] flex items-center overflow-hidden bg-white">
           <div className="absolute inset-0">
-            <Image src="/img/homepage.bg.png" alt="" fill className="object-cover object-center" quality={95} priority />
+            <Image src={ti('despreHeroBg')} alt="" fill className="object-cover object-center" quality={95} priority />
           </div>
           {/* Mobile fog - full width with high opacity */}
           <div className="lg:hidden absolute inset-0 bg-linear-to-r from-white via-white/98 via-30% via-white/95 via-50% via-white/90 via-70% to-white/70 pointer-events-none" />
@@ -125,7 +127,7 @@ export default async function DespreNoiPage({ params }: { params: Promise<{ loca
           <div className="relative z-10 w-full px-6 lg:px-10 py-28 pt-36">
             <div className="max-w-3xl">
               <h1 data-reveal data-reveal-delay="150" className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 leading-tight mb-5">
-                {t('heroTitle1')}<br />{t('heroTitle2')}
+                <span>{t('heroTitle1')}</span><br /><span>{t('heroTitle2')}</span>
               </h1>
               <p data-reveal data-reveal-delay="250" className="text-gray-600 text-lg leading-relaxed max-w-xl mb-10">
                 {t('heroDesc')}
@@ -155,7 +157,7 @@ export default async function DespreNoiPage({ params }: { params: Promise<{ loca
             <div data-reveal="fade-left">
               <p className="text-green-600 font-bold tracking-wide text-sm mb-3">{t('whoLabel')}</p>
               <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-5">
-                {t('aboutTitlePrefix')}<span className="text-green-600">RParking</span>
+                <span>{t('aboutTitlePrefix')}</span><span className="text-green-600">{tl('brandFull')}</span>
               </h2>
               <p className="text-gray-600 leading-relaxed mb-4">
                 {t('aboutP1')}
@@ -179,14 +181,14 @@ export default async function DespreNoiPage({ params }: { params: Promise<{ loca
             {/* Right: RTI building photo */}
             <div data-reveal="fade-right" className="relative rounded-2xl overflow-hidden shadow-2xl">
               <Image
-                src="/img/exchange/rti.jpg"
+                src={ti('despreRti')}
                 alt="RTI Systems"
                 width={700}
                 height={500}
                 className="w-full h-[420px] object-cover"
               />
               <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-gray-950/80 to-transparent">
-                <p className="text-white font-bold text-lg">RTI Systems</p>
+                <p className="text-white font-bold text-lg">{tl('companyName')}</p>
                 <p className="text-gray-300 text-sm">{t('location')}</p>
               </div>
             </div>
@@ -316,7 +318,7 @@ export default async function DespreNoiPage({ params }: { params: Promise<{ loca
       {/* ── Bottom CTA ── */}
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0">
-          <Image src="/img/homepage.bg.png" alt="" fill className="object-cover object-center" quality={90} />
+          <Image src={ti('despreFooterBg')} alt="" fill className="object-cover object-center" quality={90} />
         </div>
         <div className="absolute inset-0 bg-gray-950/70 pointer-events-none" />
 

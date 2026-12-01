@@ -101,6 +101,8 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('ProductsPage');
+  const ti = await getTranslations('SiteImages');
+  const tl = await getTranslations('SiteLabels');
   const products = readCollection('catalog-cards').items;
   return (
     <main>
@@ -112,11 +114,11 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
         <section className="relative w-full overflow-hidden bg-white min-h-[60vh] lg:min-h-0">
           {/* Mobile Background Image */}
           <div className="lg:hidden absolute inset-0">
-            <Image src="/img/produsebg.png" alt="" fill className="object-cover object-center opacity-20" quality={95} priority />
+            <Image src={ti('productsHeroBg')} alt="" fill className="object-cover object-center opacity-20" quality={95} priority />
           </div>
           {/* Image full width from left - Desktop */}
           <div className="hidden lg:block overflow-hidden" style={{ maxHeight: '85vh' }}>
-            <Image src="/img/produsebg.png" alt="" width={1693} height={929} className="w-full h-auto block object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
+            <Image src={ti('productsHeroBg')} alt="" width={1693} height={929} className="w-full h-auto block object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
           </div>
           {/* Desktop fog - compact over text area */}
           <div className="hidden lg:block absolute inset-0 pointer-events-none" 
@@ -128,7 +130,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
           <div className="relative lg:absolute inset-0 z-10 flex flex-col justify-start pt-32 sm:pt-36 lg:pt-52 pb-12 px-6 lg:pl-24">
             <div className="max-w-xl">
               <h1 data-reveal data-reveal-delay="80" className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 leading-tight mb-5">
-                {t('heroTitlePrefix')}<span className="text-green-600">RParking</span>
+                <span>{t('heroTitlePrefix')}</span><span className="text-green-600">{tl('brandFull')}</span>
               </h1>
               <p data-reveal data-reveal-delay="250" className="text-gray-600 text-lg leading-relaxed max-w-xl mb-8">
                 {t('description')}
@@ -236,7 +238,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
         <div className="max-w-screen-xl mx-auto px-6 lg:px-10">
           <div data-reveal="fade" className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-3">
-              {t('whyTitlePrefix')}<span className="text-green-600">RParking</span>{t('whyTitleSuffix')}
+              <span>{t('whyTitlePrefix')}</span><span className="text-green-600">{tl('brandFull')}</span><span>{t('whyTitleSuffix')}</span>
             </h2>
             <div className="w-12 h-0.5 bg-green-500 mx-auto" />
           </div>
@@ -262,13 +264,13 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
       {/* ── Bottom CTA ── */}
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0">
-          <Image src="/img/produsebg.png" alt="" fill className="object-cover object-center" quality={90} />
+          <Image src={ti('productsFooterBg')} alt="" fill className="object-cover object-center" quality={90} />
         </div>
         <div className="absolute inset-0 bg-gray-950/75 pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-10 text-center">
           <h2 data-reveal className="text-3xl md:text-4xl font-black text-white mb-4 leading-tight">
-            {t('bottomTitle1')}<br />{t('bottomTitle2')}
+            <span>{t('bottomTitle1')}</span><br /><span>{t('bottomTitle2')}</span>
           </h2>
           <p data-reveal data-reveal-delay="100" className="text-gray-300 text-base mb-8 max-w-xl mx-auto">
             {t('bottomDesc')}

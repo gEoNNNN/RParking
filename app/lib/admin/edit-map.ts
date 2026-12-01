@@ -6,16 +6,24 @@
 import { listImages, readAllCollections, readMessages } from '../content';
 import type { Locale } from '../content-types';
 
+const DENIED_FIELDS = new Set(['key', 'icon', 'descKey', 'waNumber', 'category', 'type', 'href', 'link']);
+
 export type FlatLeaf = { path: string; value: string };
 
-export function flattenStrings(node: unknown, prefix = '', out: FlatLeaf[] = []): FlatLeaf[] {
+export function flattenStrings(
+  node: unknown,
+  prefix = '',
+  out: FlatLeaf[] = [],
+  skipDenied = false,
+): FlatLeaf[] {
   if (Array.isArray(node)) {
-    node.forEach((v, i) => flattenStrings(v, `${prefix}.${i}`, out));
+    node.forEach((v, i) => flattenStrings(v, `${prefix}.${i}`, out, skipDenied));
     return out;
   }
   if (node && typeof node === 'object') {
     for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
-      flattenStrings(v, prefix ? `${prefix}.${k}` : k, out);
+      if (skipDenied && DENIED_FIELDS.has(k)) continue;
+      flattenStrings(v, prefix ? `${prefix}.${k}` : k, out, skipDenied);
     }
     return out;
   }
@@ -31,7 +39,7 @@ export function buildEditMap(locale: Locale) {
   };
   const collections = readAllCollections() as Record<string, unknown>;
   for (const [name, data] of Object.entries(collections)) {
-    files[`content:${name}`] = flattenStrings(data);
+    files[`content:${name}`] = flattenStrings(data, '', [], true);
   }
   return { files, images: listImages() };
 }

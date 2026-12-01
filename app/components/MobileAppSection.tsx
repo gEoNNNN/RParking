@@ -24,20 +24,18 @@ const features = [
   },
 ];
 
-const mockupImages = [
-  '/img/mockup1.png',
-  '/img/mockup2.png',
-  '/img/mockup3.png',
-  '/img/mockup5.png',
-];
+const mockupKeys = ['mockup1', 'mockup2', 'mockup3', 'mockup4'] as const;
 
 export default function MobileAppSection() {
   const t = useTranslations('MobileApp');
+  const ti = useTranslations('SiteImages');
+  const tl = useTranslations('SiteLabels');
+  const mockupImages = mockupKeys.map((k) => ti(k));
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % mockupImages.length);
+      setCurrentIndex((prev) => (prev + 1) % mockupKeys.length);
     }, 4000);
     return () => clearInterval(interval);
   }, []);
@@ -52,7 +50,7 @@ export default function MobileAppSection() {
               {t('label')}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              {t('titleA')} <span className="text-green-600 whitespace-nowrap">RParking App</span>
+              {t('titleA')} <span className="text-green-600 whitespace-nowrap">{tl('appName')}</span>
             </h2>
             <p className="text-gray-600 text-lg mb-8 leading-relaxed">
               {t('description')}
@@ -82,7 +80,7 @@ export default function MobileAppSection() {
               <LuDownload className="w-5 h-5" />
               <div className="flex flex-col items-start">
                 <span className="text-[10px] uppercase tracking-wide opacity-80">{t('download')}</span>
-                <span className="text-sm font-bold -mt-0.5">Google Play</span>
+                <span className="text-sm font-bold -mt-0.5">{t('googlePlay')}</span>
               </div>
             </a>
           </div>

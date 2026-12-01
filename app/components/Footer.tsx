@@ -8,6 +8,9 @@ import { LuArrowRight, LuShieldCheck } from 'react-icons/lu';
 
 export default function Footer() {
   const t = useTranslations('Footer');
+  const ti = useTranslations('SiteImages');
+  const tl = useTranslations('SiteLabels');
+  const tp = useTranslations('Products');
   return (
     <footer id="contact" className="bg-white border-t border-gray-200 pt-12 pb-6">
       <div className="max-w-7xl mx-auto px-6">
@@ -15,7 +18,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <div className="mb-3">
-              <Image src="/img/logo.png" alt="RTi Parking" width={300} height={120} className="object-contain" style={{ transform: 'translateX(-8px)' }} />
+              <Image src={ti('logo')} alt="RTi Parking" width={300} height={120} className="object-contain" style={{ transform: 'translateX(-8px)' }} />
             </div>
             <p className="text-gray-500 text-xs leading-relaxed max-w-50">
               {t('description')}
@@ -34,10 +37,10 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5">
               {[
-                { name: 'Entry Point', href: '/products/entry-point' },
-                { name: 'Exit Point', href: '/products/exit-point-cardpass' },
-                { name: 'Pay Point', href: '/products/pay-point' },
-                { name: 'BackOffice', href: '/products/backoffice' },
+                { name: tp('entryPoint'), href: '/products/entry-point' },
+                { name: tp('exitPoint'), href: '/products/exit-point-cardpass' },
+                { name: tp('payPoint'), href: '/products/pay-point' },
+                { name: tp('backoffice'), href: '/products/backoffice' },
               ].map((item) => (
                 <li key={item.name}>
                   <Link href={item.href} className="text-gray-500 text-sm hover:text-green-600 transition-colors inline-flex items-center gap-1.5 group">
@@ -54,7 +57,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5">
               {[
-                { name: 'RParking', href: '/products' },
+                { name: tl('brandFull'), href: '/products' },
                 { name: 'RAccess WC', href: '/products/raccess-wc' },
                 { name: 'RChange', href: '/products/rchange' },
               ].map((item) => (
@@ -115,7 +118,7 @@ export default function Footer() {
               <Link href="/#contact" className="hover:text-green-600 transition-colors">{t('contact')}</Link>
             </h4>
             <ul className="space-y-3">
-              <li className="flex items-center gap-2 text-gray-500 text-sm">+373 069116121</li>
+              <li className="flex items-center gap-2 text-gray-500 text-sm">{tl('phone')}</li>
               <li className="flex items-center gap-3">
                 <a
                   href="https://wa.me/37369116121"
@@ -123,7 +126,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-green-600 hover:text-green-700 text-sm font-medium transition-colors"
                 >
-                  <FaWhatsapp className="w-4 h-4" /> WhatsApp
+                  <FaWhatsapp className="w-4 h-4" /> <span>{tl('whatsappLabel')}</span>
                 </a>
                 <a
                   href="https://t.me/+37369116121"
@@ -131,7 +134,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-blue-500 hover:text-blue-600 text-sm font-medium transition-colors"
                 >
-                  <FaTelegramPlane className="w-4 h-4" /> Telegram
+                  <FaTelegramPlane className="w-4 h-4" /> <span>{tl('telegramLabel')}</span>
                 </a>
               </li>
               <li className="flex items-center gap-2 text-gray-500 text-sm">{t('location')}</li>
@@ -139,7 +142,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-gray-100 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-gray-400 text-xs">© 2026 RTi. {t('copyright')}</p>
+          <p className="text-gray-400 text-xs"><span>{tl('copyrightPrefix')}</span> <span>{t('copyright')}</span></p>
           <div className="flex gap-5">
             <Link href="/politica-de-confidentialitate" className="text-gray-400 text-xs hover:text-green-600 transition-colors">{t('privacy')}</Link>
             <Link href="/politica-cookies" className="text-gray-400 text-xs hover:text-green-600 transition-colors">{t('cookies')}</Link>

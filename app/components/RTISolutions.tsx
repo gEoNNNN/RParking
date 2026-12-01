@@ -6,6 +6,7 @@ import { readCollection } from '../lib/content';
 
 export default function RTISolutions() {
   const t = useTranslations('RtiSolutions');
+  const tl = useTranslations('SiteLabels');
   const rtiProducts = readCollection('rti-solutions').items;
   return (
     <section className="py-20 bg-gray-50">
@@ -13,7 +14,7 @@ export default function RTISolutions() {
         {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            {t('titleA')} <span className="text-green-600">RTI Systems</span>
+            {t('titleA')} <span className="text-green-600">{tl('companyName')}</span>
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             {t('subtitle')}

@@ -63,6 +63,8 @@ export default async function SolutiiPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('SolutiiPage');
+  const ti = await getTranslations('SiteImages');
+  const tl = await getTranslations('SiteLabels');
   const domains = readCollection('solutii-domains').items;
   return (
     <main>
@@ -74,7 +76,7 @@ export default async function SolutiiPage({ params }: { params: Promise<{ locale
         <section className="relative w-full min-h-[75vh] flex items-center overflow-hidden">
           {/* Background */}
           <div className="absolute inset-0">
-            <Image src="/img/solutiibg.png" alt="" fill className="object-cover object-center" quality={95} priority />
+            <Image src={ti('solutiiHeroBg')} alt="" fill className="object-cover object-center" quality={95} priority />
           </div>
           {/* White fog - mobile full, desktop 75% */}
           <div className="lg:hidden absolute inset-0 bg-linear-to-r from-white via-white/95 to-white/70 pointer-events-none" />
@@ -83,7 +85,7 @@ export default async function SolutiiPage({ params }: { params: Promise<{ locale
           <div className="relative z-10 w-full px-6 lg:px-10 py-28 pt-40">
             <div className="max-w-4xl">
               <h1 data-reveal className="text-4xl md:text-5xl font-black text-gray-900 leading-tight mb-4">
-                {t('heroTitle1')}<br />{t('heroTitle2')}
+                <span>{t('heroTitle1')}</span><br /><span>{t('heroTitle2')}</span>
               </h1>
               <div data-reveal data-reveal-delay="150" className="w-12 h-1 bg-green-500 mb-6 rounded-full" />
               <p data-reveal data-reveal-delay="280" className="text-gray-600 text-xl leading-relaxed max-w-lg">
@@ -142,7 +144,7 @@ export default async function SolutiiPage({ params }: { params: Promise<{ locale
             {/* Left: features */}
             <div data-reveal="fade-left">
               <h2 className="text-3xl font-bold text-gray-900 mb-8">
-                {t('whyTitlePrefix')}<span className="text-green-600">R</span>Parking{t('whyTitleSuffix')}
+                <span>{t('whyTitlePrefix')}</span><span className="text-green-600">{tl('brandPrefix')}</span><span>{tl('brandName')}</span><span>{t('whyTitleSuffix')}</span>
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {whyFeatures.map((f, idx) => (

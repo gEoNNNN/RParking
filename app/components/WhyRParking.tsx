@@ -5,6 +5,8 @@ const challenges = ['row1', 'row2', 'row3', 'row4', 'row5'];
 
 export default function WhyRParking() {
   const t = useTranslations('WhyRParking');
+  const ti = useTranslations('SiteImages');
+  const tl = useTranslations('SiteLabels');
   return (
     <section className="py-10 bg-white">
       <div className="max-w-7xl mx-auto px-6">
@@ -14,7 +16,7 @@ export default function WhyRParking() {
             {/* Left – text + comparison with green bg */}
             <div className="p-8 lg:p-10">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                {t('titlePrefix')}<span className="text-green-600">R</span>Parking{t('titleSuffix')}
+                <span>{t('titlePrefix')}</span><span className="text-green-600">{tl('brandPrefix')}</span><span>{tl('brandName')}</span><span>{t('titleSuffix')}</span>
               </h2>
 
               <div className="grid grid-cols-2 gap-x-6 gap-y-1 mb-2">
@@ -39,7 +41,7 @@ export default function WhyRParking() {
             {/* Right – pc.png image */}
             <div className="relative hidden lg:block min-h-full bg-white">
               <Image
-                src="/img/pc.png"
+                src={ti('whyRparkingPc')}
                 alt="RParking BackOffice Dashboard"
                 fill
                 className="object-contain object-right"

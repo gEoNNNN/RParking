@@ -60,32 +60,32 @@ const heroBadges = [
 const challengeKeys = ['c1', 'c2', 'c3', 'c4', 'c5'];
 
 const solutionProducts = [
-  { label: 'Entry Point', icon: <LuLogIn className="w-6 h-6 text-green-600" /> },
-  { label: 'Exit Point', icon: <LuLogOut className="w-6 h-6 text-green-600" /> },
-  { label: 'Pay Point', icon: <LuCreditCard className="w-6 h-6 text-green-600" /> },
-  { label: 'BackOffice', icon: <LuLayoutDashboard className="w-6 h-6 text-green-600" /> },
+  { pKey: 'entryPoint', icon: <LuLogIn className="w-6 h-6 text-green-600" /> },
+  { pKey: 'exitPoint', icon: <LuLogOut className="w-6 h-6 text-green-600" /> },
+  { pKey: 'payPoint', icon: <LuCreditCard className="w-6 h-6 text-green-600" /> },
+  { pKey: 'backoffice', icon: <LuLayoutDashboard className="w-6 h-6 text-green-600" /> },
   { key: 'barriers', icon: <TbBarrierBlock className="w-6 h-6 text-green-600" /> },
 ];
 
 const gallery = [
-  { image: '/img/implementari/entry%20point.png', key: 'g1', span: false },
-  { image: '/img/implementari/bare%20automate.png', key: 'g2', span: false },
-  { image: '/img/implementari/exit%20point.png', key: 'g3', span: false },
-  { image: '/img/implementari/flux%20intrare%20iesire.png', key: 'g4', span: false },
-  { image: '/img/implementari/pay%20point.png', key: 'g5', span: true },
-  { image: '/img/implementari/control%20acces.png', key: 'g6', span: false },
-  { image: '/img/implementari/instalare%20profesionala.png', key: 'g7', span: false },
-  { image: '/img/implementarea%2013.jpg', key: 'g8', span: false },
-  { image: '/img/implementarea%2014.jpg', key: 'g9', span: false },
-  { image: '/img/implementarea%2016.jpg', key: 'g10', span: false },
-  { image: '/img/implementarea%2017.jpg', key: 'g11', span: false },
+  { imgKey: 'implG1', key: 'g1', span: false },
+  { imgKey: 'implG2', key: 'g2', span: false },
+  { imgKey: 'implG3', key: 'g3', span: false },
+  { imgKey: 'implG4', key: 'g4', span: false },
+  { imgKey: 'implG5', key: 'g5', span: true },
+  { imgKey: 'implG6', key: 'g6', span: false },
+  { imgKey: 'implG7', key: 'g7', span: false },
+  { imgKey: 'implG8', key: 'g8', span: false },
+  { imgKey: 'implG9', key: 'g9', span: false },
+  { imgKey: 'implG10', key: 'g10', span: false },
+  { imgKey: 'implG11', key: 'g11', span: false },
 ];
 
 const usedProducts = [
-  { image: '/img/implementari/RParking%20entry%20point.png', key: 'u1' },
-  { image: '/img/implementari/rparking%20exit%20point.png', key: 'u2' },
-  { image: '/img/implementari/rparking%20pay%20point.png', key: 'u3' },
-  { image: '/img/back.jpg', key: 'u4' },
+  { imgKey: 'implU1', key: 'u1' },
+  { imgKey: 'implU2', key: 'u2' },
+  { imgKey: 'implU3', key: 'u3' },
+  { imgKey: 'implU4', key: 'u4' },
 ];
 
 const benefits = [
@@ -98,18 +98,21 @@ const benefits = [
 ];
 
 const technologies = [
-  { label: 'NFC Ready', icon: <LuWifi className="w-5 h-5 text-green-600" /> },
-  { label: 'QR Code Ready', icon: <LuQrCode className="w-5 h-5 text-green-600" /> },
-  { label: 'ANPR Ready', icon: <LuScanLine className="w-5 h-5 text-green-600" /> },
-  { label: 'Cloud Ready', icon: <LuCloud className="w-5 h-5 text-green-600" /> },
-  { label: 'BackOffice SaaS', icon: <LuServer className="w-5 h-5 text-green-600" /> },
-  { label: 'REST API Integrations', icon: <LuCode className="w-5 h-5 text-green-600" /> },
+  { lKey: 'tech1', icon: <LuWifi className="w-5 h-5 text-green-600" /> },
+  { lKey: 'tech2', icon: <LuQrCode className="w-5 h-5 text-green-600" /> },
+  { lKey: 'tech3', icon: <LuScanLine className="w-5 h-5 text-green-600" /> },
+  { lKey: 'tech4', icon: <LuCloud className="w-5 h-5 text-green-600" /> },
+  { lKey: 'tech5', icon: <LuServer className="w-5 h-5 text-green-600" /> },
+  { lKey: 'tech6', icon: <LuCode className="w-5 h-5 text-green-600" /> },
 ];
 
 export default async function ImplementariPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('ImplementariPage');
+  const ti = await getTranslations('SiteImages');
+  const tl = await getTranslations('SiteLabels');
+  const tp = await getTranslations('Products');
   return (
     <main>
       {/* Navbar + Logo */}
@@ -120,7 +123,7 @@ export default async function ImplementariPage({ params }: { params: Promise<{ l
         <section className="relative w-full min-h-[80vh] flex items-center overflow-hidden">
           {/* Background */}
           <div className="absolute inset-0">
-            <Image src="/img/implementari/implementarebg.png" alt="" fill className="object-cover object-center" quality={95} priority />
+            <Image src={ti('implementariHeroBg')} alt="" fill className="object-cover object-center" quality={95} priority />
           </div>
           {/* White fog - mobile full, desktop 75% */}
           <div className="lg:hidden absolute inset-0 bg-linear-to-r from-white via-white/95 to-white/70 pointer-events-none" />
@@ -129,7 +132,7 @@ export default async function ImplementariPage({ params }: { params: Promise<{ l
           <div className="relative z-10 w-full px-6 lg:px-10 py-28 pt-36">
             <div className="max-w-2xl">
               <h1 data-reveal data-reveal-delay="150" className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 leading-tight mb-4">
-                {t('heroTitlePrefix')}<span className="text-green-600">RParking</span>{t('heroTitleSuffix')}
+                <span>{t('heroTitlePrefix')}</span><span className="text-green-600">{tl('brandFull')}</span><span>{t('heroTitleSuffix')}</span>
               </h1>
               <p data-reveal data-reveal-delay="250" className="text-gray-600 text-lg leading-relaxed max-w-xl mb-8">
                 {t('heroDesc')}
@@ -199,11 +202,11 @@ export default async function ImplementariPage({ params }: { params: Promise<{ l
               </p>
               <div className="flex flex-wrap justify-center gap-3 sm:grid sm:grid-cols-5">
                 {solutionProducts.map((p) => (
-                  <div key={p.label ?? p.key} className="flex flex-col items-center text-center gap-2 w-[calc(33%-0.5rem)] sm:w-auto">
+                  <div key={p.pKey ?? p.key} className="flex flex-col items-center text-center gap-2 w-[calc(33%-0.5rem)] sm:w-auto">
                     <div className="w-12 h-12 rounded-xl border border-green-100 bg-green-50/50 flex items-center justify-center">
                       {p.icon}
                     </div>
-                    <span className="text-gray-700 text-xs font-semibold leading-tight">{p.label ?? t('barriers')}</span>
+                    <span className="text-gray-700 text-xs font-semibold leading-tight">{p.pKey ? tp(p.pKey) : t('barriers')}</span>
                   </div>
                 ))}
               </div>
@@ -224,7 +227,7 @@ export default async function ImplementariPage({ params }: { params: Promise<{ l
             {gallery.map((g, idx) => (
               <div key={g.key} data-reveal data-reveal-delay={String((idx % 4) * 100)} className={`group rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow bg-white ${g.span ? 'lg:col-span-2' : ''}`}>
                 <div className="relative h-44 overflow-hidden">
-                  <Image src={g.image} alt={t(`gallery.${g.key}.title`)} fill quality={95} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <Image src={ti(g.imgKey)} alt={t(`gallery.${g.key}.title`)} fill quality={95} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="p-4">
                   <h3 className="flex items-center gap-2 text-gray-900 font-bold text-sm mb-1">
@@ -250,7 +253,7 @@ export default async function ImplementariPage({ params }: { params: Promise<{ l
             {usedProducts.map((p, idx) => (
               <div key={p.key} data-reveal data-reveal-delay={String((idx % 4) * 100)} className="group rounded-2xl border border-gray-200 hover:border-green-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden bg-white">
                 <div className="h-52 bg-gray-50 relative flex items-center justify-center p-4">
-                  <Image src={p.image} alt={t(`used.${p.key}.title`)} width={260} height={200} quality={95} className="object-contain h-full w-auto" />
+                  <Image src={ti(p.imgKey)} alt={t(`used.${p.key}.title`)} width={260} height={200} quality={95} className="object-contain h-full w-auto" />
                 </div>
                 <div className="p-5">
                   <h3 className="text-gray-900 font-bold text-base mb-1.5">{t(`used.${p.key}.title`)}</h3>
@@ -295,10 +298,10 @@ export default async function ImplementariPage({ params }: { params: Promise<{ l
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-x-10 gap-y-5 w-fit mx-auto">
-            {technologies.map((t) => (
-              <div key={t.label} className="flex items-center gap-2">
-                {t.icon}
-                <span className="text-gray-700 text-sm font-semibold">{t.label}</span>
+            {technologies.map((tech) => (
+              <div key={tech.lKey} className="flex items-center gap-2">
+                {tech.icon}
+                <span className="text-gray-700 text-sm font-semibold">{tl(tech.lKey)}</span>
               </div>
             ))}
           </div>
@@ -314,7 +317,7 @@ export default async function ImplementariPage({ params }: { params: Promise<{ l
             </div>
             <div>
               <h2 className="text-xl font-bold text-gray-900 mb-1">
-                {t('bottomTitlePrefix')}<span className="text-green-600">RParking</span>{t('bottomTitleSuffix')}
+                <span>{t('bottomTitlePrefix')}</span><span className="text-green-600">{tl('brandFull')}</span><span>{t('bottomTitleSuffix')}</span>
               </h2>
               <p className="text-gray-600 text-sm max-w-2xl">
                 {t('bottomDesc')}

@@ -146,7 +146,7 @@ nginx trebuie să permită upload-uri: în `nginx.conf` este deja `client_max_bo
 
 ## Limitări cunoscute
 
-- Conținutul live stă pe discul serverului (`storage/`). Dacă hostul șterge complet folderul aplicației la fiecare deploy, fără un volum persistent nu se poate garanta păstrarea datelor; în acest caz fă backup la `storage/` și `public/uploads/` înainte de deploy.
+- Conținutul live stă pe discul serverului (`storage/`). Dacă hostul șterge complet folderul aplicației la fiecare deploy, fără un volum persistent nu se poate garanta păstrarea datelor; în acest caz fă backup la `storage/` și `public/uploads/` înainte de deploy. Pozele noi urcate din panou se salvează în `storage/uploads/` (nu în `public/uploads/`), deci nu sunt șterse de rebuild-uri; pozele din `public/uploads/` rămân suportate. Poți seta `RP_UPLOADS_DIR` pentru alt folder de poze.
 - Rulează o singură instanță a aplicației (sau folosește un disc partajat). Cu mai multe instanțe pe discuri separate, fiecare ar vedea alt conținut.
 - Imaginile prin link depind de site-ul sursă: dacă acesta blochează hotlinking sau șterge poza, imaginea nu mai apare; încarcă fișierul în panou pentru siguranță.
 - Paginile detaliate de produs (`/products/pay-point` etc.) sunt tot în cod — un produs nou adăugat în magazin poate avea link către o pagină existentă sau buton de întrebare pe WhatsApp (dacă lași câmpul de link gol).

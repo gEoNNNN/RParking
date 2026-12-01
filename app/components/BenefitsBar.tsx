@@ -3,7 +3,7 @@ import { LiaLeafSolid } from 'react-icons/lia';
 
 const metrics = [
   {
-    value: '100%',
+    valueKey: 'metric1',
     labelKey: 'automation',
     icon: (
       <svg className="w-8 h-8 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -13,7 +13,7 @@ const metrics = [
     ),
   },
   {
-    value: '-30%',
+    valueKey: 'metric2',
     labelKey: 'costs',
     icon: (
       <svg className="w-8 h-8 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -22,7 +22,7 @@ const metrics = [
     ),
   },
   {
-    value: '+99%',
+    valueKey: 'metric3',
     labelKey: 'satisfaction',
     icon: (
       <svg className="w-8 h-8 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -31,7 +31,7 @@ const metrics = [
     ),
   },
   {
-    value: '24/7',
+    valueKey: 'metric4',
     labelKey: 'monitoring',
     icon: (
       <svg className="w-8 h-8 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -43,10 +43,12 @@ const metrics = [
 
 export default function BenefitsBar() {
   const t = useTranslations('BenefitsBar');
+  const ti = useTranslations('SiteImages');
+  const tl = useTranslations('SiteLabels');
   return (
     <section className="relative bg-green-900 overflow-hidden hidden min-[1500px]:block">
       {/* Background image sets the height and is shown in full (no crop) */}
-      <img src="/img/bg%20cards.png" alt="" className="block w-full h-auto" />
+      <img src={ti('benefitsBarBg')} alt="" className="block w-full h-auto" />
 
       {/* Content overlaid and vertically centered over the image */}
       <div className="absolute inset-0">
@@ -56,7 +58,7 @@ export default function BenefitsBar() {
             <div className="flex items-center gap-3 lg:w-80 shrink-0">
               <LiaLeafSolid className="w-12 h-12 lg:w-14 lg:h-14 text-green-400 shrink-0" />
               <p className="text-white text-lg lg:text-xl font-bold leading-snug">
-                {t('tagline1')}<br />{t('tagline2')}
+                <span>{t('tagline1')}</span><br /><span>{t('tagline2')}</span>
               </p>
             </div>
 
@@ -69,7 +71,7 @@ export default function BenefitsBar() {
                 <div key={idx} className="flex items-center gap-3">
                   {item.icon}
                   <div>
-                    <p className="text-white text-2xl font-black leading-none">{item.value}</p>
+                    <p className="text-white text-2xl font-black leading-none">{tl(item.valueKey)}</p>
                     <p className="text-white/70 text-xs mt-0.5">{t(item.labelKey)}</p>
                   </div>
                 </div>

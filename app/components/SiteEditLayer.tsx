@@ -193,7 +193,7 @@ export default function SiteEditLayer() {
         images: { uploads: ImgEntry[]; assets: ImgEntry[] };
       };
       filesRef.current = { files: d.files, images: [...(d.images?.uploads ?? []), ...(d.images?.assets ?? [])] };
-      setImgList(d.images?.uploads ?? []);
+      setImgList([...(d.images?.uploads ?? []), ...(d.images?.assets ?? [])]);
 
       const text = new Map<string, Match[]>();
       const img = new Map<string, Match[]>();
@@ -470,7 +470,7 @@ export default function SiteEditLayer() {
 
   if (isAdminPath || !authed) return null;
 
-  const shownImgs = imgList.filter((i) => i.path.toLowerCase().includes(imgFilter.toLowerCase())).slice(0, 80);
+  const shownImgs = imgList.filter((i) => i.path.toLowerCase().includes(imgFilter.toLowerCase()));
 
   return (
     <div className="rp-edit-root">
@@ -494,7 +494,13 @@ export default function SiteEditLayer() {
 
       {editor && (
         <div
-          className="rp-edit-pop"
+          className="rp-edit-pop rp-edit-dropzone"
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        if (editor?.kind !== 'image') return;
+        e.preventDefault();
+        void upload(e.dataTransfer.files?.[0] || null);
+      }}
           style={{
             left: editor.anchor.left,
             top: editor.anchor.top,
@@ -592,6 +598,15 @@ export default function SiteEditLayer() {
                 value={imgFilter}
                 onChange={(e) => setImgFilter(e.target.value)}
               />
+              <label className="rp-edit-upbtn rp-edit-updrop">
+                <span>Da drop cu o imagine</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="rp-edit-upinput"
+                  onChange={(e) => upload(e.target.files?.[0] || null)}
+                />
+              </label>
               <div className="rp-edit-grid">
                 {shownImgs.map((im) => (
                   <button
@@ -842,6 +857,11 @@ export default function SiteEditLayer() {
           opacity: 0;
           cursor: pointer;
           width: 100%;
+        }
+        .rp-edit-updrop {
+          border-style: dashed;
+          width: 100%;
+          justify-content: center;
         }
         .rp-edit-grid {
           display: grid;

@@ -345,12 +345,14 @@ export function writeMessages(locale: Locale, messages: unknown) {
 }
 
 // ─── image helpers (public/img is read-only, public/uploads is writable) ───
-export const UPLOADS_DIR = path.join(ROOT, 'public', 'uploads');
+export const UPLOADS_DIR = process.env.RP_UPLOADS_DIR
+  ? path.resolve(process.env.RP_UPLOADS_DIR)
+  : path.join(DATA_ROOT, 'uploads');
+export const LEGACY_UPLOADS_DIR = path.join(ROOT, 'public', 'uploads');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
-function walkImages(sub: string): { path: string; size: number }[] {
+function walkImagesInDir(abs: string, webPrefix: string): { path: string; size: number }[] {
   const out: { path: string; size: number }[] = [];
-  const abs = path.join(PUBLIC_DIR, sub);
   if (!fs.existsSync(abs)) return out;
   const stack = [abs];
   while (stack.length) {
@@ -359,7 +361,7 @@ function walkImages(sub: string): { path: string; size: number }[] {
       const full = path.join(cur, entry.name);
       if (entry.isDirectory()) stack.push(full);
       else if (/\.(png|jpe?g|webp|gif|svg|avif)$/i.test(entry.name)) {
-        const webPath = `/${sub}/${path.relative(abs, full).split(path.sep).join('/')}`;
+        const webPath = `/${webPrefix}/${path.relative(abs, full).split(path.sep).join('/')}`;
         out.push({ path: webPath, size: fs.statSync(full).size });
       }
     }
@@ -368,9 +370,12 @@ function walkImages(sub: string): { path: string; size: number }[] {
 }
 
 export function listImages() {
+  const upMap = new Map<string, { path: string; size: number }>();
+  for (const img of walkImagesInDir(LEGACY_UPLOADS_DIR, 'uploads')) upMap.set(img.path, img);
+  for (const img of walkImagesInDir(UPLOADS_DIR, 'uploads')) upMap.set(img.path, img);
   return {
-    uploads: walkImages('uploads'),
-    assets: walkImages('img'),
+    uploads: [...upMap.values()].sort((a, b) => a.path.localeCompare(b.path)),
+    assets: walkImagesInDir(path.join(PUBLIC_DIR, 'img'), 'img'),
   };
 }
 
@@ -410,10 +415,16 @@ export function saveUpload(fileName: string, bytes: Buffer) {
 
 export function deleteUpload(uploadedPath: string) {
   const rel = uploadedPath.replace(/^\/?uploads\/?/, '');
-  const target = path.resolve(UPLOADS_DIR, rel);
-  if (!target.startsWith(UPLOADS_DIR + path.sep)) fail('delete path escape');
-  if (!fs.existsSync(target)) fail('file not found');
-  fs.unlinkSync(target);
+  let deleted = false;
+  for (const dir of [UPLOADS_DIR, LEGACY_UPLOADS_DIR]) {
+    const target = path.resolve(dir, rel);
+    if (!target.startsWith(dir + path.sep)) fail('delete path escape');
+    if (fs.existsSync(target)) {
+      fs.unlinkSync(target);
+      deleted = true;
+    }
+  }
+  if (!deleted) fail('file not found');
 }
 
 export function revalidateSite() {

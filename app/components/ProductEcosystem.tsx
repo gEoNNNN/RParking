@@ -55,6 +55,7 @@ function BackOfficeIllustration() {
 
 export default function ProductEcosystem() {
   const t = useTranslations('ProductEcosystem');
+  const tl = useTranslations('SiteLabels');
   const products = readCollection('ecosystem-cards').items;
   return (
     <section id="products" className="py-16 bg-white">
@@ -62,9 +63,9 @@ export default function ProductEcosystem() {
         {/* Header */}
         <div data-reveal="fade" className="text-center mb-12">
           <h2 className="text-4xl font-extrabold text-gray-900 mb-3">
-            {t('titlePrefix')}
+            <span>{t('titlePrefix')}</span>
             <br />
-            <span className="text-green-600">R</span>Parking{t('titleSuffix')}
+            <span className="text-green-600">{tl('brandPrefix')}</span><span>{tl('brandName')}</span><span>{t('titleSuffix')}</span>
           </h2>
           <div className="w-10 h-0.5 bg-green-500 mx-auto" />
         </div>

@@ -91,6 +91,7 @@ export default async function PlatformaRParkingPage({ params }: { params: Promis
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('PlatformaRParkingPage');
+  const ti = await getTranslations('SiteImages');
   return (
     <main>
       {/* Navbar + Logo */}
@@ -100,7 +101,7 @@ export default async function PlatformaRParkingPage({ params }: { params: Promis
         {/* ── Hero ── */}
         <section className="relative w-full min-h-[85vh] flex items-center overflow-hidden">
           <div className="absolute inset-0">
-            <Image src="/img/platforma-rparking/hero.png" alt="" fill className="object-cover object-center" quality={95} priority />
+            <Image src={ti('platformaHeroBg')} alt="" fill className="object-cover object-center" quality={95} priority />
           </div>
           {/* White fog - mobile full, desktop 75% */}
           <div className="lg:hidden absolute inset-0 bg-linear-to-r from-white via-white/95 to-white/70 pointer-events-none" />

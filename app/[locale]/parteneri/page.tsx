@@ -39,6 +39,8 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('PartnersPage');
+  const ti = await getTranslations('SiteImages');
+  const tl = await getTranslations('SiteLabels');
 
   const benefits = [
     { key: 'revenue', icon: <LuTrendingUp className="w-5 h-5 text-green-600" /> },
@@ -72,7 +74,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
     { key: 's5', icon: <LuRocket className="w-5 h-5 text-green-600" /> },
   ];
 
-  const partners = ['Kaufland', 'Linella', 'Dansicons', 'Autobaza', 'Astercon', 'Bomba'];
+  const partners = ['partner1', 'partner2', 'partner3', 'partner4', 'partner5', 'partner6'] as const;
 
   return (
     <main>
@@ -83,10 +85,10 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
         {/* ── Hero ── */}
         <section className="relative w-full overflow-hidden bg-white min-h-[60vh] lg:min-h-0">
           <div className="lg:hidden absolute inset-0">
-            <Image src="/img/homepage.bg.png" alt="" fill className="object-cover object-center opacity-20" quality={95} priority />
+            <Image src={ti('parteneriHeroBg')} alt="" fill className="object-cover object-center opacity-20" quality={95} priority />
           </div>
           <div className="hidden lg:block overflow-hidden" style={{ maxHeight: '75vh' }}>
-            <Image src="/img/homepage.bg.png" alt="" width={1693} height={929} className="w-full h-auto block object-cover" style={{ objectPosition: 'center 30%' }} quality={95} priority />
+            <Image src={ti('parteneriHeroBg')} alt="" width={1693} height={929} className="w-full h-auto block object-cover" style={{ objectPosition: 'center 30%' }} quality={95} priority />
           </div>
           <div
             className="hidden lg:block absolute inset-0 pointer-events-none"
@@ -98,7 +100,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
           <div className="relative lg:absolute inset-0 z-10 flex flex-col justify-start pt-32 sm:pt-36 lg:pt-44 pb-12 px-6 lg:pl-24">
             <div className="max-w-xl">
               <h1 data-reveal data-reveal-delay="80" className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 leading-tight mb-3">
-                {t('heroTitle1')} <span className="text-green-600">{t('heroTitle2')}</span>
+                <span>{t('heroTitle1')}</span> <span className="text-green-600">{t('heroTitle2')}</span>
               </h1>
               <p data-reveal data-reveal-delay="180" className="text-gray-800 font-semibold text-lg mb-3">
                 {t('heroSubtitle')}
@@ -192,7 +194,7 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
             {/* Dark panel */}
             <div data-reveal className="relative rounded-2xl overflow-hidden bg-green-900 p-8 sm:p-10 flex flex-col">
               <div className="absolute inset-0 opacity-15">
-                <Image src="/img/mainbg.png" alt="" fill className="object-cover object-center" quality={85} />
+                <Image src={ti('parteneriProgramBg')} alt="" fill className="object-cover object-center" quality={85} />
               </div>
               <div className="relative z-10">
                 <h2 className="text-white font-black text-2xl sm:text-3xl leading-tight mb-3">{t('programTitle')}</h2>
@@ -254,15 +256,15 @@ export default async function PartnersPage({ params }: { params: Promise<{ local
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
-            {partners.map((name, idx) => (
+            {partners.map((pKey, idx) => (
               <div
-                key={name}
+                key={pKey}
                 data-reveal
                 data-reveal-delay={String(idx * 60)}
                 className="h-20 bg-white border border-gray-200 rounded-xl flex items-center justify-center px-4 transition-all duration-300 hover:border-green-300 hover:shadow-md"
               >
                 <span className="text-gray-400 font-black text-lg tracking-tight uppercase text-center leading-tight hover:text-gray-600 transition-colors">
-                  {name}
+                  {tl(pKey)}
                 </span>
               </div>
             ))}

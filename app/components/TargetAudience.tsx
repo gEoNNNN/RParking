@@ -13,12 +13,13 @@ const audiences = [
 
 export default function TargetAudience() {
   const t = useTranslations('TargetAudience');
+  const tl = useTranslations('SiteLabels');
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div data-reveal="fade" className="text-center mb-14">
           <h2 className="text-4xl font-extrabold text-gray-900 mb-3">
-            {t('titlePrefix')}<span className="text-green-600">R</span>Parking{t('titleSuffix')}
+            <span>{t('titlePrefix')}</span><span className="text-green-600">{tl('brandPrefix')}</span><span>{tl('brandName')}</span><span>{t('titleSuffix')}</span>
           </h2>
           <div className="w-16 h-1 bg-green-600 mx-auto rounded-full"></div>
         </div>

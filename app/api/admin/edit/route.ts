@@ -65,7 +65,7 @@ function stepInto(cur: unknown, seg: string): unknown {
   return next;
 }
 
-function resolveTarget(root: unknown, path: string): Target {
+function resolveTarget(root: unknown, path: string, createIfMissing = false): Target {
   const segs = path.split('.').filter(Boolean);
   if (segs.length === 0 || segs.length > 12) throw new EditError('Cale invalida.');
   for (const s of segs) {
@@ -74,7 +74,16 @@ function resolveTarget(root: unknown, path: string): Target {
     }
   }
   let cur: unknown = root;
-  for (let i = 0; i < segs.length - 1; i++) cur = stepInto(cur, segs[i]);
+  for (let i = 0; i < segs.length - 1; i++) {
+    const seg = segs[i];
+    if (createIfMissing && cur && typeof cur === 'object' && !Array.isArray(cur)) {
+      const obj = cur as Record<string, unknown>;
+      if (!(seg in obj) || obj[seg] === undefined) {
+        obj[seg] = isIndex(segs[i + 1]) ? [] : {};
+      }
+    }
+    cur = stepInto(cur, seg);
+  }
 
   const last = segs[segs.length - 1];
   if (isIndex(last)) {
@@ -88,7 +97,13 @@ function resolveTarget(root: unknown, path: string): Target {
     throw new EditError('Cale inexistenta.');
   }
   const obj = cur as Record<string, unknown>;
-  if (!(last in obj)) throw new EditError(`Cheie inexistenta: "${last}".`);
+  if (!(last in obj)) {
+    if (createIfMissing) {
+      obj[last] = '';
+    } else {
+      throw new EditError(`Cheie inexistenta: "${last}".`);
+    }
+  }
   return { container: obj, key: last, current: obj[last] };
 }
 
@@ -127,7 +142,7 @@ export async function PATCH(req: Request) {
       const locale = file.slice('messages:'.length);
       if (!isValidLocale(locale)) return jsonError('Locale invalida.');
       const data = readMessages(locale as Locale);
-      const t = resolveTarget(data, path);
+      const t = resolveTarget(data, path, true);
       if (typeof t.current !== 'string') {
         throw new EditError('Aici pot fi editate doar valori text.');
       }
@@ -144,7 +159,7 @@ export async function PATCH(req: Request) {
           if (other === locale) continue;
           try {
             const otherData = readMessages(other);
-            const ot = resolveTarget(otherData, path);
+            const ot = resolveTarget(otherData, path, true);
             if (typeof ot.current !== 'string') continue;
             setLeaf(ot, value.trim());
             writeMessages(other, otherData);

@@ -5,7 +5,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import path from 'node:path';
-import { UPLOADS_DIR } from '../../lib/content';
+import { UPLOADS_DIR, LEGACY_UPLOADS_DIR } from '../../lib/content';
 
 const MIME: Record<string, string> = {
   '.png': 'image/png',
@@ -23,21 +23,26 @@ export async function GET(
 ) {
   const { file } = await params;
   const rel = (file || []).join('/');
-  const target = path.resolve(UPLOADS_DIR, rel);
-  // never escape the uploads folder
-  if (!target.startsWith(UPLOADS_DIR + path.sep)) {
-    return new NextResponse('Not found', { status: 404 });
+  let foundTarget: string | null = null;
+  let stat: fs.Stats | null = null;
+  for (const dir of [UPLOADS_DIR, LEGACY_UPLOADS_DIR]) {
+    const target = path.resolve(dir, rel);
+    if (!target.startsWith(dir + path.sep)) continue;
+    try {
+      const s = fs.statSync(target);
+      if (s.isFile()) {
+        foundTarget = target;
+        stat = s;
+        break;
+      }
+    } catch {
+      /* try next dir */
+    }
   }
-  let stat: fs.Stats;
-  try {
-    stat = fs.statSync(target);
-  } catch {
-    return new NextResponse('Not found', { status: 404 });
-  }
-  if (!stat.isFile()) return new NextResponse('Not found', { status: 404 });
+  if (!foundTarget || !stat) return new NextResponse('Not found', { status: 404 });
 
-  const bytes = fs.readFileSync(target);
-  const ext = path.extname(target).toLowerCase();
+  const bytes = fs.readFileSync(foundTarget);
+  const ext = path.extname(foundTarget).toLowerCase();
   return new NextResponse(bytes, {
     headers: {
       'Content-Type': MIME[ext] || 'application/octet-stream',

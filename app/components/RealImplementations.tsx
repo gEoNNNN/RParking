@@ -52,9 +52,8 @@ export default function RealImplementations({ images }: { images: string[] }) {
   // Re-enable animation after instant snap
   useEffect(() => {
     if (!animated) {
-      let id1: number;
       let id2: number;
-      id1 = requestAnimationFrame(() => {
+      const id1 = requestAnimationFrame(() => {
         id2 = requestAnimationFrame(() => setAnimated(true));
       });
       return () => { cancelAnimationFrame(id1); cancelAnimationFrame(id2); };

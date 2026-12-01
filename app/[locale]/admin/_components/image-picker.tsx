@@ -72,7 +72,7 @@ export default function ImagePicker({
     setUploads((u) => u.filter((i) => i.path !== path));
   }
 
-  function useUrl() {
+  function applyUrl() {
     const v = url.trim();
     const ok = /^https?:\/\/[^\s]+$/i.test(v) || (/^\/[^/]/.test(v) && !v.startsWith('//'));
     if (!ok) {
@@ -125,11 +125,11 @@ export default function ImagePicker({
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
               e.preventDefault();
-              useUrl();
+              applyUrl();
             }
           }}
         />
-        <Btn kind="outline" onClick={useUrl}>
+        <Btn kind="outline" onClick={applyUrl}>
           Foloseste link
         </Btn>
       </div>

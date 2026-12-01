@@ -9,27 +9,29 @@ import { BiSupport } from 'react-icons/bi';
 export default function HeroSection() {
   const t = useTranslations('Hero');
   const tp = useTranslations('Products');
+  const ti = useTranslations('SiteImages');
+  const tl = useTranslations('SiteLabels');
   const featureCards = [
     {
-      title: 'Entry Point',
+      title: tp('entryPoint'),
       subtitle: tp('entrySubtitle'),
       icon: <LuLogIn className="w-8 h-8 text-white" />,
       href: '/products/entry-point',
     },
     {
-      title: 'Exit Point',
+      title: tp('exitPoint'),
       subtitle: tp('exitSubtitle'),
       icon: <LuLogOut className="w-8 h-8 text-white" />,
       href: '/products/exit-point-cardpass',
     },
     {
-      title: 'Pay Point',
+      title: tp('payPoint'),
       subtitle: tp('paySubtitle'),
       icon: <LuCreditCard className="w-8 h-8 text-white" />,
       href: '/products/pay-point',
     },
     {
-      title: 'BackOffice',
+      title: tp('backoffice'),
       subtitle: tp('backofficeSubtitle'),
       icon: <LuLayoutDashboard className="w-8 h-8 text-white" />,
       href: '/products/backoffice',
@@ -73,7 +75,7 @@ export default function HeroSection() {
       {/* Background image — starts below navbar, not full-screen height */}
       <div
         className="absolute inset-x-0 bottom-0 top-20 bg-cover bg-center"
-        style={{ backgroundImage: "url('/img/homepage.bg.png')" }}
+        style={{ backgroundImage: `url('${ti('homeHeroBg')}')` }}
       />
       {/* White overlay for mobile only */}
       <div className="absolute inset-0 bg-white/85 lg:hidden pointer-events-none" />
@@ -92,8 +94,8 @@ export default function HeroSection() {
         <div className="w-full lg:w-[50%] pt-8 md:pt-12 lg:pt-20 pb-12">
           {/* Heading */}
           <h1 data-reveal className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-tight mb-3">
-            <span className="text-green-600">R</span>
-            <span className="text-gray-900">Parking</span>
+            <span className="text-green-600">{tl('brandPrefix')}</span>
+            <span className="text-gray-900">{tl('brandName')}</span>
           </h1>
 
           {/* Subtitle */}
@@ -123,7 +125,7 @@ export default function HeroSection() {
               <div key={i} className="flex items-center gap-1.5 sm:gap-2 px-1.5 sm:px-2 py-1.5 rounded-lg hover:bg-white/80 transition-colors">
                 {b.icon}
                 <span className="text-[11px] sm:text-sm font-semibold text-gray-800 leading-tight">
-                  {b.line1}<br />{b.line2}
+                  <span>{b.line1}</span><br /><span>{b.line2}</span>
                 </span>
               </div>
             ))}

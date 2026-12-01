@@ -56,10 +56,10 @@ const keyFeatures = [
 ];
 
 const steps = [
-  { n: '01', key: 's1', image: '/img/exchange/pas3.png' },
-  { n: '02', key: 's2', image: '/img/exchange/pas2.png' },
-  { n: '03', key: 's3', image: '/img/exchange/pas1.png' },
-  { n: '04', key: 's4', image: '/img/exchange/pas4.png' },
+  { n: '01', key: 's1', imgKey: 'rchangeStep1' },
+  { n: '02', key: 's2', imgKey: 'rchangeStep2' },
+  { n: '03', key: 's3', imgKey: 'rchangeStep3' },
+  { n: '04', key: 's4', imgKey: 'rchangeStep4' },
 ];
 
 const componentFeatures = [
@@ -93,6 +93,7 @@ export default async function RChangePage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('RChangePage');
+  const ti = await getTranslations('SiteImages');
   return (
     <>
       <div className="relative">
@@ -103,7 +104,7 @@ export default async function RChangePage({ params }: { params: Promise<{ locale
         <section className="relative w-full overflow-hidden bg-white">
           {/* Desktop: Image full width from left */}
           <div className="hidden lg:block overflow-hidden" style={{ maxHeight: '85vh' }}>
-            <Image src="/img/exchange/bg.png" alt="" width={1627} height={967} className="w-full h-auto block object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
+            <Image src={ti('rchangeHeroBg')} alt="" width={1627} height={967} className="w-full h-auto block object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
           </div>
           {/* Desktop fog - compact over text area */}
           <div className="hidden lg:block absolute inset-0 pointer-events-none"
@@ -114,7 +115,7 @@ export default async function RChangePage({ params }: { params: Promise<{ locale
 
           {/* Mobile image */}
           <div className="lg:hidden absolute inset-0 overflow-hidden" style={{ maxHeight: '85vh' }}>
-            <Image src="/img/exchange/bg.png" alt="" fill className="object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
+            <Image src={ti('rchangeHeroBg')} alt="" fill className="object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
           </div>
           {/* Mobile fog */}
           <div className="lg:hidden absolute inset-0 bg-linear-to-r from-white via-white/95 via-40% via-white/85 via-65% to-white/50 pointer-events-none" />
@@ -177,7 +178,7 @@ export default async function RChangePage({ params }: { params: Promise<{ locale
                     {f.icon}
                   </div>
                   <h4 className="font-bold text-gray-900 text-lg mb-2">
-                    {t(`key.${f.key}.title`)} <span className="text-green-600">{t(`key.${f.key}.accent`)}</span>
+                    <span>{t(`key.${f.key}.title`)}</span> <span className="text-green-600">{t(`key.${f.key}.accent`)}</span>
                   </h4>
                   <p className="text-gray-500 text-sm leading-relaxed">{t(`key.${f.key}.desc`)}</p>
                 </div>
@@ -195,7 +196,7 @@ export default async function RChangePage({ params }: { params: Promise<{ locale
                 <div className="absolute -inset-4 bg-gradient-to-br from-green-100 to-green-50 rounded-[2rem] blur-2xl opacity-70" />
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gray-950">
                   <Image
-                    src="/img/exchange/terminal.png"
+                    src={ti('rchangeTerminal')}
                     alt="Terminal RChange"
                     width={1024}
                     height={819}
@@ -269,7 +270,7 @@ export default async function RChangePage({ params }: { params: Promise<{ locale
                 >
                   <div className="relative aspect-[4/5]">
                     <Image
-                      src={step.image}
+                      src={ti(step.imgKey)}
                       alt={t(`steps.${step.key}.title`)}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -342,7 +343,7 @@ export default async function RChangePage({ params }: { params: Promise<{ locale
         <section className="relative py-20 bg-gray-900 overflow-hidden">
           {/* Coins decoration */}
           <div className="absolute -left-10 -bottom-8 w-72 opacity-90 pointer-events-none select-none hidden md:block">
-            <Image src="/img/exchange/banuti.png" alt="" width={400} height={280} className="w-full h-auto drop-shadow-2xl" />
+            <Image src={ti('rchangeCoins')} alt="" width={400} height={280} className="w-full h-auto drop-shadow-2xl" />
           </div>
           <div className="absolute right-0 top-0 w-96 h-96 bg-green-500/10 rounded-full blur-3xl pointer-events-none" />
 

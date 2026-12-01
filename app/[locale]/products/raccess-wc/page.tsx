@@ -63,9 +63,9 @@ const steps = [
 ];
 
 const components = [
-  { n: 1, key: 'c1', image: '/img/wc/img 4.png' },
-  { n: 2, key: 'c2', image: '/img/wc/img 2.png' },
-  { n: 3, key: 'c3', image: '/img/wc/img 3.png' },
+  { n: 1, key: 'c1', imgKey: 'wcComp1' },
+  { n: 2, key: 'c2', imgKey: 'wcComp2' },
+  { n: 3, key: 'c3', imgKey: '' },
 ];
 
 const locations = [
@@ -93,6 +93,7 @@ export default async function RAccessWCPage({ params }: { params: Promise<{ loca
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('RAccessWCPage');
+  const ti = await getTranslations('SiteImages');
   return (
     <>
       <div className="relative">
@@ -103,7 +104,7 @@ export default async function RAccessWCPage({ params }: { params: Promise<{ loca
         <section className="relative w-full overflow-hidden bg-white">
           {/* Desktop: Image full width from left */}
           <div className="hidden lg:block overflow-hidden" style={{ maxHeight: '85vh' }}>
-            <Image src="/img/wc/bg.png" alt="" width={1627} height={967} className="w-full h-auto block object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
+            <Image src={ti('wcHeroBg')} alt="" width={1627} height={967} className="w-full h-auto block object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
           </div>
           {/* Desktop fog - compact over text area */}
           <div className="hidden lg:block absolute inset-0 pointer-events-none" 
@@ -114,7 +115,7 @@ export default async function RAccessWCPage({ params }: { params: Promise<{ loca
 
           {/* Mobile image */}
           <div className="lg:hidden absolute inset-0 overflow-hidden" style={{ maxHeight: '85vh' }}>
-            <Image src="/img/wc/bg.png" alt="" fill className="object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
+            <Image src={ti('wcHeroBg')} alt="" fill className="object-cover" style={{ objectPosition: 'center top' }} quality={95} priority />
           </div>
           {/* Mobile fog */}
           <div className="lg:hidden absolute inset-0 bg-linear-to-r from-white via-white/95 via-40% via-white/85 via-65% to-white/50 pointer-events-none" />
@@ -160,7 +161,7 @@ export default async function RAccessWCPage({ params }: { params: Promise<{ loca
               {/* Left - Image (smaller) */}
               <div data-reveal="fade-right" className="relative rounded-2xl overflow-hidden shadow-2xl max-w-md mx-auto">
                 <Image
-                  src="/img/wc/img 2.png"
+                  src={ti('wcPayImg')}
                   alt="RAccess WC Automat de plată"
                   width={400}
                   height={500}
@@ -185,7 +186,7 @@ export default async function RAccessWCPage({ params }: { params: Promise<{ loca
                       </div>
                       <div>
                         <h4 className="font-semibold text-gray-900">
-                          {t(`key.${f.key}.title`)} <span className="text-green-600">{t(`key.${f.key}.accent`)}</span>
+                          <span>{t(`key.${f.key}.title`)}</span> <span className="text-green-600">{t(`key.${f.key}.accent`)}</span>
                         </h4>
                         <p className="text-gray-500 text-sm mt-1">{t(`key.${f.key}.desc`)}</p>
                       </div>
@@ -218,7 +219,7 @@ export default async function RAccessWCPage({ params }: { params: Promise<{ loca
                   {i < 2 ? (
                     <div className="relative w-full bg-white" style={{ aspectRatio: '1/1' }}>
                       <Image
-                        src={c.image}
+                        src={ti(c.imgKey)}
                         alt={t(`components.${c.key}.title`)}
                         fill
                         className="object-contain group-hover:scale-105 transition-transform duration-500"
@@ -235,7 +236,7 @@ export default async function RAccessWCPage({ params }: { params: Promise<{ loca
                       </div>
                       {/* Top bar */}
                       <div className="flex items-center justify-between mb-4">
-                        <span className="text-gray-900 text-xs font-semibold uppercase tracking-wide">BackOffice · RAccess WC</span>
+                        <div className="text-gray-900 text-xs font-semibold uppercase tracking-wide"><span>BackOffice</span> · <span>RAccess WC</span></div>
                         <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
                       </div>
                       {/* Stat cards row */}

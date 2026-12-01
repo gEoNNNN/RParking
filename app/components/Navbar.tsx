@@ -34,6 +34,9 @@ export default function Navbar() {
   const [prodOpen, setProdOpen] = useState(false);
   const pathname = usePathname();
   const t = useTranslations('Nav');
+  const ti = useTranslations('SiteImages');
+  const tl = useTranslations('SiteLabels');
+  const tp = useTranslations('Products');
 
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
@@ -47,7 +50,7 @@ export default function Navbar() {
         {/* Logo inside flex flow so it never overlaps links */}
         <Link href="/" className="shrink-0 flex items-center h-full py-2">
           <Image
-            src="/img/logo.png"
+            src={ti('logo')}
             alt="RTi Parking Logo"
             width={210}
             height={80}
@@ -80,13 +83,13 @@ export default function Navbar() {
                   <div className="bg-white rounded-xl shadow-xl border border-gray-100 py-2 min-w-60">
                     {link.children.map((c) => (
                       <Link
-                        key={c.label}
+                        key={c.href}
                         href={c.href}
                         className={`block px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors ${
                           isActive(c.href) ? 'text-green-600 bg-green-50' : 'text-gray-700 hover:text-green-600 hover:bg-green-50'
                         }`}
                       >
-                        {c.label}
+                        {c.href.includes('entry-point') ? tp('entryPoint') : c.href.includes('exit-point') ? tp('exitPoint') : c.href.includes('pay-point') ? tp('payPoint') : tp('backoffice')}
                       </Link>
                     ))}
                   </div>
@@ -146,7 +149,7 @@ export default function Navbar() {
       {isOpen && (
         <div className="xl:hidden border-t border-gray-100 bg-white/95 backdrop-blur-sm px-6 py-4 flex flex-col gap-3">
           <div className="flex items-center justify-between py-2 border-b border-gray-50">
-            <span className="text-sm font-medium text-gray-700">Language</span>
+            <span className="text-sm font-medium text-gray-700">{tl('languageMenuLabel')}</span>
             <LanguageSwitcher />
           </div>
           {navLinks.map((link) =>
@@ -185,12 +188,12 @@ export default function Navbar() {
                   </Link>
                   {link.children.map((c) => (
                     <Link
-                      key={c.label}
+                      key={c.href}
                       href={c.href}
                       className="py-2 text-sm text-gray-600 hover:text-green-600"
                       onClick={() => setIsOpen(false)}
                     >
-                      {c.label}
+                      {c.href.includes('entry-point') ? tp('entryPoint') : c.href.includes('exit-point') ? tp('exitPoint') : c.href.includes('pay-point') ? tp('payPoint') : tp('backoffice')}
                     </Link>
                   ))}
                 </div>
