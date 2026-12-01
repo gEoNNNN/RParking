@@ -19,7 +19,7 @@ Cuprins:
 
 ## 1. Conectare
 
-Deschide in browser adresa **`/admin`** (de exemplu `https://adresa-site-ului/admin`, iar pe calculatorul local `http://localhost:3210/admin`).
+Deschide in browser adresa **`https://rparking.md/admin`**. Pe calculatorul local pentru dezvoltare, URL-ul poate fi `http://localhost:3000/admin`.
 
 ![Pagina de conectare](img/01-login.png)
 
