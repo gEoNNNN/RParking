@@ -2,6 +2,8 @@
 
 Acest manual explica, in limbaj simplu, cum folosesti panoul de administrare al site-ului RParking. Nu sunt necesare cunostinte tehnice: toate modificarile se fac din browser, fara cod. Fiecare capitol are imagini cu ecranele pe care le vezi in timp real.
 
+:::hotline Probleme sau intrebari? Suna-ne | 067 524 390 | iti raspundem la orice intrebare despre panou, texte, imagini sau site.
+
 Cuprins:
 
 1. [Conectare](#1-conectare)
@@ -295,6 +297,8 @@ Modificarile facute din panou apar public imediat dupa salvare. Nu este nevoie d
 ---
 
 ## 10. Intrebari frecvente
+
+:::hotline Ai o problema sau o intrebare? Suna-ne | 067 524 390 | daca ceva nu functioneaza sau nu stii unde sa editezi, suna si iti explicam pas cu pas.
 
 **Butonul „Mod editare" nu apare pe site.**
 Nu esti logat in panou: intra mai intai pe `/admin` si introdu parola. Butonul apare doar cand sesiunea de admin este activa. Daca esti logat si butonul tot nu apare, asteapta cateva secunde si reincarca pagina: dupa pornirea serverului, prima incarcare poate fi mai lenta.
